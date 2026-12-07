@@ -15,7 +15,19 @@
         }
         else
         {
-            <a asp-controller="UserMessages" asp-action="Create" asp-route-UserReceiverId="@Model.Id" a class="btn btn-primary">Отправить сообщение</a>
+            <a asp-controller="UserMessages" asp-action="Create" asp-route-UserReceiverId="@Model.Id" class="btn btn-primary">Отправить сообщение</a>
+        }
+
+        @if(ViewBag.IsAdmin)
+        {
+            @if(Model.IsPhotoConfirmed!=true)
+            {
+                <a asp-action="ConfirmPhoto" asp-route-userId="@Model.Id" class="btn btn-success">Подтвердить фото</a>
+            }
+            else
+            {
+                <a asp-action="ConfirmPhoto" asp-route-userId="@Model.Id" class="btn btn-warning">Разрешить редактирование фото</a>
+            }
         }
     </h1>
 </div>

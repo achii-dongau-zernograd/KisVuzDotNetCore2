@@ -1,7 +1,9 @@
-﻿using KisVuzDotNetCore2.Models;
-using KisVuzDotNetCore2.Models.Users;
+﻿using KisVuzDotNetCore2.Infrastructure;
+using KisVuzDotNetCore2.Models;
 using KisVuzDotNetCore2.Models.Common;
+using KisVuzDotNetCore2.Models.Files;
 using KisVuzDotNetCore2.Models.Nir;
+using KisVuzDotNetCore2.Models.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -9,11 +11,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using KisVuzDotNetCore2.Infrastructure;
-using KisVuzDotNetCore2.Models.Files;
 
 namespace KisVuzDotNetCore2.Controllers
 {
@@ -787,6 +788,10 @@ namespace KisVuzDotNetCore2.Controllers
                 .ToListAsync();
 
             ViewBag.CanEdit = canEdit;
+
+            var isAdmin = await userManager.IsInRoleAsync(user, "Администраторы") ? true : false;
+            ViewBag.IsAdmin = isAdmin;
+
             return View(user);
         }
         
@@ -811,6 +816,8 @@ namespace KisVuzDotNetCore2.Controllers
             ViewData["EduLevelGroups"] = new SelectList(context.EduLevelGroups, "EduLevelGroupId", "EduLevelGroupName", user.EduLevelGroupId);
             ViewData["AcademicDegrees"] = new SelectList(context.AcademicDegrees, "AcademicDegreeId", "AcademicDegreeName", user.AcademicDegreeId);
             ViewData["AcademicStats"] = new SelectList(context.AcademicStats, "AcademicStatId", "AcademicStatName", user.AcademicStatId);
+
+            ViewBag.IsPhotoConfirmed = user.IsPhotoConfirmed??false;
 
             return View(profile);
         }
@@ -868,6 +875,28 @@ namespace KisVuzDotNetCore2.Controllers
                 await userManager.UpdateAsync(changingUser);                                
             }
             return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> ConfirmPhoto(string userId)
+        {
+            AppUser user;
+            //user = await CurrentUser;
+            user = await userManager.FindByNameAsync(HttpContext.User.Identity.Name);
+            var isAdmin = await userManager.IsInRoleAsync(user, "Администраторы") ? true : false;
+
+            if(isAdmin)
+            {
+                AppUser changingUser = await userManager.FindByIdAsync(userId);
+                if (changingUser != null)
+                {
+                    if (changingUser.IsPhotoConfirmed == null)
+                        changingUser.IsPhotoConfirmed = false;
+                    changingUser.IsPhotoConfirmed = !changingUser.IsPhotoConfirmed;
+                    await userManager.UpdateAsync(changingUser);
+                }
+            }
+
+            return RedirectToAction("Index", new { id = userId });
         }
     }
 }

@@ -75,6 +75,10 @@ namespace KisVuzDotNetCore2.Models
         /// </summary>
         public byte[] AppUserPhoto { get; set; }
 
+        /// <summary>
+        /// Флаг подтверждения фото пользователя (null,false - не подтверждено, true - подтверждено)
+        /// </summary>
+        public bool? IsPhotoConfirmed { get; set; } 
         //////////////////        
 
         /// <summary>

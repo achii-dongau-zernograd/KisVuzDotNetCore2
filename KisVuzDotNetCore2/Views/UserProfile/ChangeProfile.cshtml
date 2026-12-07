@@ -13,7 +13,15 @@
 
         <div class="form-group">
             <label asp-for="AppUserPhotoFile"></label>
-            <input asp-for="AppUserPhotoFile" type="file" class="form-control" />
+            @if(ViewBag.IsPhotoConfirmed)
+            {
+                <p>Фото подтверждено администраторами</p>
+            }
+            else
+            {
+                <input asp-for="AppUserPhotoFile" type="file" class="form-control" />
+            }
+            
         </div>
         <div class="form-group">
             <label asp-for="LastName"></label>

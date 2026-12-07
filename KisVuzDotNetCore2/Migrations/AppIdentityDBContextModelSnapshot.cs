@@ -442,6 +442,8 @@ namespace KisVuzDotNetCore2.Migrations
 
                     b.Property<int?>("GenderId");
 
+                    b.Property<bool?>("IsPhotoConfirmed");
+
                     b.Property<string>("LastName");
 
                     b.Property<bool>("LockoutEnabled");
