@@ -656,6 +656,10 @@ namespace KisVuzDotNetCore2.Controllers
                 {
                     canEdit = true;
                 }
+                var isAdmin = await userManager.IsInRoleAsync(currentUser, "Администраторы") ? true : false;
+
+                ViewBag.CanEdit = canEdit;
+                ViewBag.IsAdmin = isAdmin;
             }
 
             user.EduLevelGroup = await context.EduLevelGroups.Where(l => l.EduLevelGroupId == user.EduLevelGroupId).FirstOrDefaultAsync();
@@ -787,10 +791,7 @@ namespace KisVuzDotNetCore2.Controllers
                 .Where(a => a.AppUserId == user.Id)
                 .ToListAsync();
 
-            ViewBag.CanEdit = canEdit;
-
-            var isAdmin = await userManager.IsInRoleAsync(user, "Администраторы") ? true : false;
-            ViewBag.IsAdmin = isAdmin;
+            
 
             return View(user);
         }
