@@ -9,7 +9,7 @@
     <h1>
         @Model.GetFullName
 
-        @if (ViewBag.CanEdit)
+        @if (ViewBag.CanEdit ?? false)
         {
             <a asp-action="ChangeProfile" class="btn btn-primary">Изменить профиль</a>
         }
@@ -18,7 +18,7 @@
             <a asp-controller="UserMessages" asp-action="Create" asp-route-UserReceiverId="@Model.Id" class="btn btn-primary">Отправить сообщение</a>
         }
 
-        @if(ViewBag.IsAdmin)
+        @if (ViewBag.IsAdmin ?? false)
         {
             @if(Model.IsPhotoConfirmed!=true)
             {
